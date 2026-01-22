@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Manga Library{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <h1>Manga Library</h1>
+    </header>
+
+    <main class="series-grid">
+        {% for series_name in series %}
+        <a href="{{ url_for('series', series_name=series_name) }}" class="series-card">
+            <div class="series-cover">
+                <img src="{{ url_for('serve_manga', filepath=series_name + '/cover.jpg') }}"
+                     alt="{{ series_name }}"
+                     onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 140%22><rect fill=%22%23333%22 width=%22100%22 height=%22140%22/><text fill=%22%23666%22 x=%2250%22 y=%2270%22 text-anchor=%22middle%22>No Cover</text></svg>'">
+            </div>
+            <div class="series-name">{{ series_name }}</div>
+        </a>
+        {% else %}
+        <div class="empty-state">
+            <p>No manga series found.</p>
+            <p>Add manga folders to the <code>manga/</code> directory.</p>
+        </div>
+        {% endfor %}
+    </main>
+</div>
+{% endblock %}

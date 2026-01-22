@@ -1,6 +1,8 @@
 # Project Overview: Local Manga Reader
 
-## Purpose
+> **Implementation Status Legend:** ✅ = Implemented | ⬜ = Not Started | 🔄 = In Progress
+
+## Purpose ✅
 A local web server that serves manga from the filesystem, allowing users to browse and read manga on a Samsung tablet.
 
 ## Technology Stack

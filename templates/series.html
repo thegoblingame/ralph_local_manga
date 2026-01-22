@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ series_name }} - Manga Reader{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header class="page-header">
+        <a href="{{ url_for('index') }}" class="back-button">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </svg>
+            Back
+        </a>
+        <h1>{{ series_name }}</h1>
+    </header>
+
+    <main class="volume-grid">
+        {% for volume_name in volumes %}
+        <a href="{{ url_for('read', series_name=series_name, volume_name=volume_name) }}" class="volume-card">
+            <div class="volume-icon">
+                <svg viewBox="0 0 24 24" width="48" height="48">
+                    <path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+                </svg>
+            </div>
+            <div class="volume-name">{{ volume_name }}</div>
+        </a>
+        {% else %}
+        <div class="empty-state">
+            <p>No volumes found in this series.</p>
+        </div>
+        {% endfor %}
+    </main>
+</div>
+{% endblock %}

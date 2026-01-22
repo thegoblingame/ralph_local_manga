@@ -1,0 +1,9 @@
+# Local manga storage
+manga/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Environment variables
+.env

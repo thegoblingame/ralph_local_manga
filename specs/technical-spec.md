@@ -1,6 +1,8 @@
 # Technical Specification
 
-## Backend Routes (Flask)
+> **Implementation Status Legend:** ✅ = Implemented | ⬜ = Not Started | 🔄 = In Progress
+
+## Backend Routes (Flask) ✅
 
 ### `GET /`
 - Homepage
